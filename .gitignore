@@ -1,8 +1,1 @@
-.venv/
-/data/
-__pycache__/
-*.pyc
-.DS_Store
-web/node_modules/
-web/dist/
-web/public/data/
+# Empty on purpose: the GitHub Pages branch must include data/ (the project .gitignore skips it).

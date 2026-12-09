@@ -1,0 +1,340 @@
+[
+ {
+  "question": "What are the main approaches to reducing hallucination in large language models?",
+  "answer": "- Hallucination-targeted Direct Preference Optimization (HDPO) reduces hallucinations in multimodal large language models by creating preference pair data that addresses specific causes such as insufficient visual capabilities, long context generation, and multimodal conflicts, achieving superior performance across hallucination evaluation datasets [1].  \n- A hallucination-focused preference optimization method intrinsically learns to mitigate hallucinations during training by generating preference datasets, reducing hallucination rates by an average of 96% across five language pairs and by 89% in zero-shot settings on three unseen languages [2].  \n- SELF-FAMILIARITY is a pre-detection self-evaluation technique that assesses the model\u2019s familiarity with input concepts and withholds responses to unfamiliar topics, reducing hallucinations by emulating human behavior and showing superior performance across four LLMs [3].  \n- Input-level preprocessing using an ensemble-based framework adaptively selects filtering methods (noise reduced, edge enhanced, or unaltered) based on input type, reducing hallucination rates by 44.3% on the HaloQuest dataset [5].  \n- Retrieval Augmented Generation (RAG) and a debate-based method using multiple LLMs with an arbiter are proposed to reduce hallucinations in causal discovery, with the debate method achieving comparable reductions to RAG [6].  \n- Theoretical frameworks define intrinsic and extrinsic hallucinations and propose a unified detection and mitigation workflow, including strategies like token-level uncertainty estimation, attention alignment checks, and fact-verification modules, providing practical guidelines for hallucination reduction [4].",
+  "sources": [
+   {
+    "id": "2411.10436",
+    "title": "Mitigating Hallucination in Multimodal Large Language Model via Hallucination-targeted Direct Preference Optimization",
+    "year": 2024
+   },
+   {
+    "id": "2501.17295",
+    "title": "Mitigating Hallucinated Translations in Large Language Models with Hallucination-focused Preference Optimization",
+    "year": 2025
+   },
+   {
+    "id": "2309.02654",
+    "title": "Zero-Resource Hallucination Prevention for Large Language Models",
+    "year": 2023
+   },
+   {
+    "id": "2507.22915",
+    "title": "Theoretical Foundations and Mitigation of Hallucination in Large Language Models",
+    "year": 2025
+   },
+   {
+    "id": "2505.24007",
+    "title": "Preemptive Hallucination Reduction: An Input-Level Approach for Multimodal Language Model",
+    "year": 2025
+   },
+   {
+    "id": "2411.12759",
+    "title": "A Novel Approach to Eliminating Hallucinations in Large Language Model-Assisted Causal Discovery",
+    "year": 2024
+   }
+  ],
+  "cited": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "question": "How does LoRA make fine-tuning large models cheaper?",
+  "answer": "LoRA makes fine-tuning large models cheaper by introducing a small number of trainable low-rank weight matrices, which substantially reduces the number of parameters that need to be updated during training. This reduction leads to significant decreases in both computational and memory costs compared to full fine-tuning [1]. By updating only a low-rank component rather than the full model parameters, LoRA minimizes the required computational resources and memory footprint, making it a cost-effective parameter-efficient fine-tuning (PEFT) method [2].",
+  "sources": [
+   {
+    "id": "2507.08833",
+    "title": "LoRA Is Slower Than You Think",
+    "year": 2025
+   },
+   {
+    "id": "2405.15525",
+    "title": "Sparse Matrix in Large Language Model Fine-tuning",
+    "year": 2024
+   },
+   {
+    "id": "2501.03152",
+    "title": "The Scaling Law for LoRA Base on Mutual Information Upper Bound",
+    "year": 2025
+   },
+   {
+    "id": "2407.05000",
+    "title": "LoRA-GA: Low-Rank Adaptation with Gradient Approximation",
+    "year": 2024
+   },
+   {
+    "id": "2402.16141",
+    "title": "PeriodicLoRA: Breaking the Low-Rank Bottleneck in LoRA Optimization",
+    "year": 2024
+   },
+   {
+    "id": "2607.17620",
+    "title": "PoLoRA: A Preconditioned Orthogonalized LoRA Optimizer",
+    "year": 2026
+   }
+  ],
+  "cited": [
+   1,
+   2
+  ]
+ },
+ {
+  "question": "What methods exist for detecting text written by large language models?",
+  "answer": "Several methods have been proposed for detecting text written by large language models (LLMs):\n\n- A deep learning detection method called AI-Catcher integrates multilayer perceptrons (MLP) and convolutional neural networks (CNN) to distinguish between human-written and ChatGPT-generated scientific text, achieving an average accuracy improvement of 37.4% over alternative methods [1].\n\n- A black-box detection method leverages the observation that machine-generated text is locally optimal under the likelihood function of the generator, and finds that smaller, partially-trained models outperform larger ones in detecting generated text, with OPT-125M achieving an AUC of 0.81 versus GPTJ-6B\u2019s 0.45 in detecting ChatGPT generations [4].\n\n- A hierarchical, length-robust detector named HERO separates text into four categories\u2014human-written, machine-generated, machine-polished, and machine-translated\u2014using length-specialist models with Subcategory Guidance, outperforming state-of-the-art methods by 2.5\u20133 mAP on average across five LLMs and six domains [3].\n\n- A cross-model detection approach evaluates whether a classifier trained on one LLM can detect text from another without retraining, revealing an inverse relationship between model size and detection effectiveness, with larger models being more challenging to detect [6].\n\n- ChatGPT itself has been evaluated as a zero-shot detector for human-written versus AI-generated text, showing potential for use in automated detection pipelines despite asymmetries in performance [2].\n\n- A survey identifies existing detection techniques and highlights the need for comprehensive evaluation metrics and research into open-source LLMs, though it does not propose specific methods [5].",
+  "sources": [
+   {
+    "id": "2403.00828",
+    "title": "Deep Learning Detection Method for Large Language Models-Generated Scientific Content",
+    "year": 2024
+   },
+   {
+    "id": "2308.01284",
+    "title": "Fighting Fire with Fire: Can ChatGPT Detect AI-generated Text?",
+    "year": 2023
+   },
+   {
+    "id": "2509.15350",
+    "title": "Real, Fake, or Manipulated? Detecting Machine-Influenced Text",
+    "year": 2025
+   },
+   {
+    "id": "2305.09859",
+    "title": "Smaller Language Models are Better Black-box Machine-Generated Text Detectors",
+    "year": 2023
+   },
+   {
+    "id": "2303.07205",
+    "title": "The Science of Detecting LLM-Generated Texts",
+    "year": 2023
+   },
+   {
+    "id": "2309.13322",
+    "title": "From Text to Source: Results in Detecting Large Language Model-Generated Content",
+    "year": 2023
+   }
+  ],
+  "cited": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "question": "How is retrieval-augmented generation evaluated?",
+  "answer": "Retrieval-augmented generation (RAG) is evaluated through a variety of methods that address its hybrid structure and reliance on dynamic knowledge sources. A framework called Ragas provides reference-free evaluation by assessing dimensions such as retrieval relevance, generation faithfulness, and output quality without human annotations, enabling faster evaluation cycles [2]. A novel approach, eRAG, evaluates retrieval quality by using downstream task ground truth labels to assign relevance labels to individual documents in the retrieval list, achieving higher correlation with downstream performance (Kendall's \u03c4 from 0.168 to 0.494) and significantly reducing computational cost\u2014up to 50 times less GPU memory than end-to-end evaluation [4]. Additionally, evaluation benchmarks assess metrics like relevance, accuracy, and faithfulness across retrieval and generation components, though current benchmarks face limitations in reliability and scope [3]. However, chunking strategies such as cluster-based semantic chunking have been found to not consistently improve performance over simpler methods like fixed-size chunking in academic texts, indicating that evaluation outcomes depend on dataset and preprocessing [5]. Finally, a selective retrieval framework predicts whether retrieval augmentation benefits a given question, using LLM internal states and retrieval signals to dynamically choose between retrieval and non-retrieval modes, improving answer quality over uniform retrieval use [6].",
+  "sources": [
+   {
+    "id": "2407.03955",
+    "title": "Meta-prompting Optimized Retrieval-augmented Generation",
+    "year": 2024
+   },
+   {
+    "id": "2309.15217",
+    "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+    "year": 2023
+   },
+   {
+    "id": "2405.07437",
+    "title": "Evaluation of Retrieval-Augmented Generation: A Survey",
+    "year": 2024
+   },
+   {
+    "id": "2404.13781",
+    "title": "Evaluating Retrieval Quality in Retrieval-Augmented Generation",
+    "year": 2024
+   },
+   {
+    "id": "2607.01852",
+    "title": "Evaluating Chunking Strategies for Retrieval-Augmented Generation on Academic Texts",
+    "year": 2026
+   },
+   {
+    "id": "2604.07985",
+    "title": "Predicting the Benefit of Retrieval Augmentation in Open-Domain Question Answering",
+    "year": 2026
+   }
+  ],
+  "cited": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "question": "What techniques are used to compress or quantize large language models?",
+  "answer": "The techniques used to compress or quantize large language models include quantization, pruning, and knowledge distillation [2]. Specifically, quantization reduces model size by replacing high-precision parameters with lower-precision values [1], while structured pruning removes redundant model components [5]. Knowledge distillation transfers knowledge from a large teacher model to a smaller student model to achieve compact performance [5]. Additionally, ultra-low-bit quantization is enhanced through saliency-aware partial retraining, which prioritizes preservation of impactful parameters during quantization [6]. These methods are often applied in specific sequences\u2014such as pruning, knowledge distillation, followed by quantization (P-KD-Q)\u2014to optimize final model quality and compression ratio [5].",
+  "sources": [
+   {
+    "id": "2409.02026",
+    "title": "Foundations of Large Language Model Compression -- Part 1: Weight Quantization",
+    "year": 2024
+   },
+   {
+    "id": "2308.07633",
+    "title": "A Survey on Model Compression for Large Language Models",
+    "year": 2023
+   },
+   {
+    "id": "2405.06001",
+    "title": "LLMC: Benchmarking Large Language Model Quantization with a Versatile Compression Toolkit",
+    "year": 2024
+   },
+   {
+    "id": "2403.01384",
+    "title": "On the Compressibility of Quantized Large Language Models",
+    "year": 2024
+   },
+   {
+    "id": "2511.19495",
+    "title": "A Systematic Study of Compression Ordering for Large Language Models",
+    "year": 2025
+   },
+   {
+    "id": "2504.13932",
+    "title": "Enhancing Ultra-Low-Bit Quantization of Large Language Models Through Saliency-Aware Partial Retraining",
+    "year": 2025
+   }
+  ],
+  "cited": [
+   1,
+   2,
+   5,
+   6
+  ]
+ },
+ {
+  "question": "How do vision transformers differ from convolutional neural networks?",
+  "answer": "Vision transformers differ from convolutional neural networks in several key aspects:  \n- In internal representation structure, ViTs exhibit more uniform representations across layers compared to CNNs, which show more spatially structured and layer-specific features [1].  \n- ViTs use self-attention to enable early aggregation of global information, whereas CNNs rely on local receptive fields and convolutional operations for feature extraction [1].  \n- ViTs amplify gender bias more than CNNs when used in multimodal models, indicating differences in bias propagation due to distinct feature extraction and learning dynamics [2].  \n- ViTs lack inherent inductive biases present in CNNs, making them less effective on small-scale datasets without large-scale pre-training, though self-supervised initialization can mitigate this [4].  \n- A single ViT layer with image patches can perform any convolution operation constructively, suggesting that ViTs can express CNN-like operations through attention and positional encoding, though this does not imply identical functionality [5].  \n- ViTs can be initialized with convolutional-like filters to achieve performance comparable to CNNs on small datasets, indicating that CNNs' inductive bias can be emulated in ViTs via initialization [6].",
+  "sources": [
+   {
+    "id": "2108.08810",
+    "title": "Do Vision Transformers See Like Convolutional Neural Networks?",
+    "year": 2021
+   },
+   {
+    "id": "2309.08760",
+    "title": "Biased Attention: Do Vision Transformers Amplify Gender Bias More than Convolutional Neural Networks?",
+    "year": 2023
+   },
+   {
+    "id": "2310.05664",
+    "title": "ViTs are Everywhere: A Comprehensive Study Showcasing Vision Transformers in Different Domain",
+    "year": 2023
+   },
+   {
+    "id": "2210.07240",
+    "title": "How to Train Vision Transformer on Small-scale Datasets?",
+    "year": 2022
+   },
+   {
+    "id": "2111.01353",
+    "title": "Can Vision Transformers Perform Convolution?",
+    "year": 2021
+   },
+   {
+    "id": "2401.12511",
+    "title": "Convolutional Initialization for Data-Efficient Vision Transformers",
+    "year": 2024
+   }
+  ],
+  "cited": [
+   1,
+   2,
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "question": "What is federated learning and what privacy risks does it still have?",
+  "answer": "Federated learning (FL) is a distributed machine learning paradigm that enables multiple users to collaboratively train a shared global model without disclosing their own local data, thereby reducing the risk of data privacy leakage [1]. It allows data to remain on-device while still enabling collaborative model training, which helps comply with data protection regulations such as the GDPR [2]. Despite these advantages, FL still faces significant privacy risks: model gradients or parameters exchanged during training can reveal sensitive information about the local datasets, making them vulnerable to privacy attacks that may reconstruct private data, especially in domains like medical imaging [3]. These risks persist even under default FL settings and are not fully mitigated by simple defenses like adding random noise, which may be ineffective against sophisticated attacks [3]. Additionally, while FL reduces data sharing, the exchanged model parameters still contain information that can be exploited, indicating that privacy protection in FL remains an ongoing challenge [2].",
+  "sources": [
+   {
+    "id": "2409.19301",
+    "title": "Privacy Attack in Federated Learning is Not Easy: An Experimental Study",
+    "year": 2024
+   },
+   {
+    "id": "2011.05411",
+    "title": "Privacy Preservation in Federated Learning: An insightful survey from the GDPR Perspective",
+    "year": 2020
+   },
+   {
+    "id": "2311.06643",
+    "title": "Privacy Risks Analysis and Mitigation in Federated Learning for Medical Images",
+    "year": 2023
+   },
+   {
+    "id": "2002.08423",
+    "title": "PrivacyFL: A simulator for privacy-preserving and secure federated learning",
+    "year": 2020
+   },
+   {
+    "id": "2503.13550",
+    "title": "Towards Privacy-Preserving Data-Driven Education: The Potential of Federated Learning",
+    "year": 2025
+   },
+   {
+    "id": "2408.08666",
+    "title": "A Multivocal Literature Review on Privacy and Fairness in Federated Learning",
+    "year": 2024
+   }
+  ],
+  "cited": [
+   1,
+   2,
+   3
+  ]
+ },
+ {
+  "question": "How can adversarial examples fool image classifiers?",
+  "answer": "Adversarial examples can fool image classifiers by introducing small, imperceptible perturbations to input images that are designed to mislead the classifier while remaining visually similar to the original image. These perturbations can be generated to imitate natural objects or signals, such as insect images on a stop sign or bird chirps in audio, making them appear natural and likely to be overlooked by humans [1]. The attacks can be optimized to match specific attributes of the input image, such as facial features, resulting in \"semantic\" adversarial examples that alter only certain attributes while preserving the overall appearance [6]. Additionally, adversarial examples can be generated using generative models like GANs to produce realistic image patches that fool the classifier, and these can be efficiently placed within the input image to maximize success [1]. The vulnerability arises because neural networks are sensitive to small changes in input space, and such perturbations can cause misclassification even when the human observer does not notice the difference [4]. Furthermore, the existence of adversarial examples is linked to the model's poor performance under realistic image corruptions, suggesting that robustness to noise and adversarial attacks are fundamentally connected [4].",
+  "sources": [
+   {
+    "id": "1911.08644",
+    "title": "Generate (non-software) Bugs to Fool Classifiers",
+    "year": 2019
+   },
+   {
+    "id": "1712.02494",
+    "title": "Adversarial Examples that Fool Detectors",
+    "year": 2017
+   },
+   {
+    "id": "1801.00349",
+    "title": "A General Framework for Adversarial Examples with Objectives",
+    "year": 2017
+   },
+   {
+    "id": "1901.10513",
+    "title": "Adversarial Examples Are a Natural Consequence of Test Error in Noise",
+    "year": 2019
+   },
+   {
+    "id": "2101.11466",
+    "title": "Detecting Adversarial Examples by Input Transformations, Defense Perturbations, and Voting",
+    "year": 2021
+   },
+   {
+    "id": "1904.08489",
+    "title": "Semantic Adversarial Attacks: Parametric Transformations That Fool Deep Classifiers",
+    "year": 2019
+   }
+  ],
+  "cited": [
+   1,
+   4,
+   6
+  ]
+ }
+]
