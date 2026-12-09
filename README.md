@@ -4,7 +4,7 @@ A map of ~660,000 AI and machine-learning papers from arXiv: which topics exist,
 semantic search over all of them, and an answer feature that cites real papers. Built entirely with free,
 local tools: no paid APIs, no API keys.
 
-**Live demo:** _link added after deployment_
+**Live demo:** https://squarerb.github.io/AiResearch/ (map, trends, in-browser search over all 660k papers, saved example answers)
 
 ## What it does
 
@@ -131,7 +131,7 @@ cd src && ../.venv/bin/python rag.py "What are the main ways to reduce hallucina
 ../.venv/bin/python search.py "making LLMs cite their sources" --from 2023   # default mode: rerank
 ```
 
-Website: `cd web && npm install && npm run dev`.
+Website: `cd web && npm install && npm run dev`. Deploy to GitHub Pages: `npm run build && npx gh-pages -d dist --dotfiles --nojekyll` (`--dotfiles` ships `web/public/.gitignore`, which stops the repo's `/data/` ignore rule from dropping the site's data folder).
 
 ## Project layout
 
