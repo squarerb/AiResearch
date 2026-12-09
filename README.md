@@ -7,6 +7,9 @@ questions using real papers and cites them.
 
 Everything runs for free on my laptop: no paid APIs and no API keys.
 
+**Data:** a one-off snapshot of arXiv, with papers up to 3 December 2026. It doesn't update with new papers yet,
+and 2026 is missing its last few weeks.
+
 **Try it:** https://squarerb.github.io/AiResearch/
 
 ## What I found

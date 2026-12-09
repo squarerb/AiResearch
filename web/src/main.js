@@ -33,7 +33,7 @@ async function main() {
   Object.assign(state, { topics, topicById, coords, topicOf, sample, titles });
 
   const nYears = topics.years.filter((y) => y >= 2010).length;
-  $("subtitle").textContent = `${topics.n_papers.toLocaleString()} AI and machine-learning papers from arXiv, grouped into ${topics.topics.length} topics in ${topics.areas.length} areas. ${nYears} years of trends.`;
+  $("subtitle").textContent = `${topics.n_papers.toLocaleString()} AI and machine-learning papers from arXiv, grouped into ${topics.topics.length} topics in ${topics.areas.length} areas. ${nYears} years of trends, with papers up to 3 December 2026.`;
 
   state.map = new TopicMap($("map"), $("map-tooltip"), { topics, coords, topicOf, sample, titles, topicById, get searchMeta() { return state.searchMeta; } }, { onPickTopic: selectTopic });
 
