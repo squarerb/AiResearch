@@ -1,0 +1,25 @@
+{"question": "What are the main approaches to reducing hallucination in large language models?", "type": "in_scope", "source": "claude"}
+{"question": "How does LoRA make fine-tuning large models cheaper?", "type": "in_scope", "source": "claude"}
+{"question": "What methods exist for detecting text written by large language models?", "type": "in_scope", "source": "claude"}
+{"question": "How do diffusion models generate images, and how have they been made faster?", "type": "in_scope", "source": "claude"}
+{"question": "What are common jailbreak attacks on LLMs and how are they defended against?", "type": "in_scope", "source": "claude"}
+{"question": "How is retrieval-augmented generation evaluated?", "type": "in_scope", "source": "claude"}
+{"question": "What techniques are used to compress or quantize large language models?", "type": "in_scope", "source": "claude"}
+{"question": "How do vision transformers differ from convolutional neural networks?", "type": "in_scope", "source": "claude"}
+{"question": "What are neural radiance fields used for?", "type": "in_scope", "source": "claude"}
+{"question": "How do graph neural networks handle over-smoothing?", "type": "in_scope", "source": "claude"}
+{"question": "What is federated learning and what privacy risks does it still have?", "type": "in_scope", "source": "claude"}
+{"question": "How are reinforcement learning from human feedback and direct preference optimization different?", "type": "in_scope", "source": "claude"}
+{"question": "What approaches improve the reasoning of language models on math problems?", "type": "in_scope", "source": "claude"}
+{"question": "How can adversarial examples fool image classifiers?", "type": "in_scope", "source": "claude"}
+{"question": "What methods explain the predictions of deep neural networks?", "type": "in_scope", "source": "claude"}
+{"question": "How do mixture-of-experts models reduce compute cost?", "type": "in_scope", "source": "claude"}
+{"question": "What are the challenges of continual learning, and how is catastrophic forgetting reduced?", "type": "in_scope", "source": "claude"}
+{"question": "How are large language models used as autonomous agents with tools?", "type": "in_scope", "source": "claude"}
+{"question": "What is contrastive learning, and why does it work for self-supervised representation learning?", "type": "in_scope", "source": "claude"}
+{"question": "How do speculative decoding methods speed up LLM inference?", "type": "in_scope", "source": "claude"}
+{"question": "What is the best recipe for sourdough bread?", "type": "out_of_scope", "source": "claude"}
+{"question": "Who won the 2018 FIFA World Cup?", "type": "out_of_scope", "source": "claude"}
+{"question": "What are the side effects of ibuprofen in children?", "type": "out_of_scope", "source": "claude"}
+{"question": "How do I file my income tax return in India?", "type": "out_of_scope", "source": "claude"}
+{"question": "What is the capital city of Australia's population in 2026?", "type": "out_of_scope", "source": "claude"}

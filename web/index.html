@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What is AI research working on?</title>
+  <meta name="description" content="A map of AI/ML research on arXiv: topics, how they rise and fade, and semantic search that runs in your browser." />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div class="viz-root">
+    <header class="page-header">
+      <div>
+        <h1>What is AI research working on?</h1>
+        <p class="subtitle" id="subtitle">Loading arXiv papers…</p>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light/dark theme">◐</button>
+    </header>
+
+    <section class="search-bar" aria-label="Search papers">
+      <form id="search-form">
+        <input id="search-input" type="search" placeholder="Search by meaning, e.g. “making LLMs cite their sources”" autocomplete="off" />
+        <button type="submit" id="search-button">Search</button>
+      </form>
+      <p class="hint" id="search-status">Search runs entirely in your browser: the query is embedded with the same model as the papers.</p>
+    </section>
+
+    <main class="layout">
+      <section class="card map-card" aria-label="Map of research topics">
+        <div class="card-head">
+          <h2>Map of AI research</h2>
+          <p class="card-sub">Each dot is a paper; nearby papers have similar abstracts. Scroll to zoom, drag to pan, click a dot for its topic.</p>
+        </div>
+        <div id="map" class="map"></div>
+        <div id="map-tooltip" class="tooltip" role="tooltip" hidden></div>
+        <div class="legend" id="map-legend">
+          <span><i class="swatch swatch-base"></i>Paper</span>
+          <span><i class="swatch swatch-topic"></i>Selected topic</span>
+          <span><i class="swatch swatch-hit"></i>Search result</span>
+        </div>
+      </section>
+
+      <aside class="card side" aria-live="polite">
+        <div id="results" hidden>
+          <h2>Search results</h2>
+          <ol id="result-list" class="result-list"></ol>
+        </div>
+        <div id="topic-panel">
+          <h2 id="topic-title">Pick a topic</h2>
+          <p class="card-sub" id="topic-meta">Click a dot on the map, or a topic in the charts below.</p>
+          <div id="topic-keywords" class="chips"></div>
+          <div id="topic-spark"></div>
+          <ul id="topic-examples" class="examples"></ul>
+        </div>
+      </aside>
+    </main>
+
+    <section class="card" aria-label="Topics rising and fading">
+      <div class="card-head row">
+        <div>
+          <h2>Rising and fading topics</h2>
+          <p class="card-sub" id="growth-sub">Share of all AI papers in 2025–26 compared with 2022–23.</p>
+        </div>
+        <button class="link-button" id="growth-table-toggle" type="button">Show table</button>
+      </div>
+      <div class="growth-grid">
+        <div><h3>Rising fastest</h3><div id="rising"></div></div>
+        <div><h3>Fading fastest</h3><div id="fading"></div></div>
+      </div>
+      <div id="growth-table" hidden></div>
+    </section>
+
+    <section class="card" aria-label="Topic share over time">
+      <div class="card-head row">
+        <div>
+          <h2>Topic share over time</h2>
+          <p class="card-sub">Percent of each year's AI papers. Compare up to 3 topics: click bars above or dots on the map.</p>
+        </div>
+        <button class="link-button" id="lines-table-toggle" type="button">Show table</button>
+      </div>
+      <div id="lines"></div>
+      <div id="lines-table" hidden></div>
+    </section>
+
+    <section class="card" aria-label="Answers from papers">
+      <div class="card-head">
+        <h2>Ask the papers</h2>
+        <p class="card-sub">Answers written by a small open model (Qwen3 4B) running locally, using only the retrieved papers and citing them. These are saved examples; the live version runs on a laptop (see the README).</p>
+      </div>
+      <div id="qa"></div>
+    </section>
+
+    <footer class="page-footer">
+      Data: <a href="https://www.kaggle.com/datasets/Cornell-University/arxiv">arXiv metadata</a> ·
+      Embeddings: bge-small-en-v1.5 · Code: <a href="https://github.com/squarerb/AiResearch">GitHub</a>
+    </footer>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Spot-check items 1-10 map to rag_review.csv rows (0-based): 3, 42, 14, 82, 87, 1, 10, 79, 66, 52
