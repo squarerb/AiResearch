@@ -13,6 +13,7 @@
       <div>
         <h1>What is AI research working on?</h1>
         <p class="subtitle" id="subtitle">Loading arXiv papers…</p>
+        <div class="stats" id="stats"></div>
       </div>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light/dark theme">◐</button>
     </header>
@@ -29,12 +30,12 @@
       <section class="card map-card" aria-label="Map of research topics">
         <div class="card-head">
           <h2>Map of AI research</h2>
-          <p class="card-sub">Each dot is a paper; nearby papers have similar abstracts. Scroll to zoom, drag to pan, click a dot for its topic.</p>
+          <p class="card-sub">Each dot is a paper, shaded by when it was published. Nearby papers have similar abstracts. Scroll to zoom, drag to pan, click a dot for its topic.</p>
         </div>
         <div id="map" class="map"></div>
         <div id="map-tooltip" class="tooltip" role="tooltip" hidden></div>
         <div class="legend" id="map-legend">
-          <span><i class="swatch swatch-base"></i>Paper</span>
+          <span>Published ≤2017<span class="year-ramp" aria-hidden="true"><i style="background:var(--year-1)"></i><i style="background:var(--year-2)"></i><i style="background:var(--year-3)"></i><i style="background:var(--year-4)"></i><i style="background:var(--year-5)"></i></span>2025–26</span>
           <span><i class="swatch swatch-topic"></i>Selected topic</span>
           <span><i class="swatch swatch-hit"></i>Search result</span>
         </div>

@@ -33,14 +33,29 @@ async function main() {
   const topicById = new Map(topics.topics.map((t) => [t.id, t]));
   Object.assign(state, { topics, topicById, coords, topicOf, sample, titles });
 
-  const nYears = topics.years.filter((y) => y >= 2010).length;
-  $("subtitle").textContent = `${topics.n_papers.toLocaleString()} AI and machine-learning papers from arXiv, grouped into ${topics.topics.length} topics in ${topics.areas.length} areas. ${nYears} years of trends, with papers up to 3 December 2026.`;
+  $("subtitle").textContent = "Every AI and machine-learning paper on arXiv, grouped into topics and tracked over time. Papers up to 3 December 2026.";
+  drawStats();
 
   state.map = new TopicMap($("map"), $("map-tooltip"), { topics, coords, topicOf, sample, titles, topicById, get searchMeta() { return state.searchMeta; } }, { onPickTopic: selectTopic });
 
   drawGrowth();
   loadQA();
   initSearch();
+}
+
+// ---------- headline numbers
+function drawStats() {
+  const { n_papers, topics, areas, years, year_totals } = state.topics;
+  const top = growthRows().sort((a, b) => b.change - a.change)[0];
+  const k = (n) => (n >= 1e5 ? `${Math.round(n / 1000)}k` : `${+(n / 1000).toFixed(1)}k`);
+  const at = (y) => year_totals[years.indexOf(y)];
+  const tiles = [
+    [n_papers.toLocaleString(), "AI/ML papers on arXiv"],
+    [String(topics.length), `topics in ${areas.length} broad areas`],
+    [`×${Math.round(top.change + 1)}`, `share of papers on ${top.label}, 2025–26 vs 2022–23`],
+    [`${k(at(2015))} → ${k(at(2026))}`, "AI papers per year, 2015 → 2026"],
+  ];
+  $("stats").innerHTML = tiles.map(([v, l]) => `<div class="stat"><div class="stat-value">${escapeHtml(v)}</div><div class="stat-label">${escapeHtml(l)}</div></div>`).join("");
 }
 
 // ---------- growth
@@ -73,6 +88,8 @@ function drawGrowth() {
   for (const r of rising.slice(0, 3)) addLine(r.id);
   drawLines();
   toggle("lines-table-toggle", "lines-table");
+  // open the side panel on the fastest-rising topic, so first-time visitors see what it shows
+  if (rising.length) selectTopic(rising[0].id);
 }
 
 function toggle(buttonId, tableId) {
@@ -181,21 +198,29 @@ function showResults(idx, ms) {
 }
 
 // ---------- saved RAG answers
+const QA_SHOWN = 3; // the rest sit behind "Show more" so the page doesn't run on forever
+
 async function loadQA() {
   const qa = await getJSON("rag_examples.json");
   if (!qa?.length) {
     $("qa").innerHTML = `<p class="card-sub">Examples will appear here after the evaluation run.</p>`;
     return;
   }
-  $("qa").innerHTML = qa.map((item) => {
+  const items = qa.map((item, k) => {
     const answer = escapeHtml(item.answer).replace(/\[(\d+)\]/g, (s, n) => {
       const src = item.sources[n - 1];
       return src ? `<a href="https://arxiv.org/abs/${src.id}" target="_blank" rel="noopener" title="${escapeHtml(src.title)}">[${n}]</a>` : s;
     });
     const sources = item.sources.map((s, i) => item.cited.includes(i + 1)
       ? `<li value="${i + 1}"><a href="https://arxiv.org/abs/${s.id}" target="_blank" rel="noopener">${escapeHtml(s.title)}</a> (${s.year})</li>` : "").join("");
-    return `<div class="qa-item"><p class="qa-q">${escapeHtml(item.question)}</p><p class="qa-a">${answer}</p><ol class="qa-sources">${sources}</ol></div>`;
+    return `<div class="qa-item"${k >= QA_SHOWN ? " hidden" : ""}><p class="qa-q">${escapeHtml(item.question)}</p><p class="qa-a">${answer}</p><ol class="qa-sources">${sources}</ol></div>`;
   }).join("");
+  const more = qa.length > QA_SHOWN ? `<button type="button" class="link-button qa-more" id="qa-more">Show ${qa.length - QA_SHOWN} more questions</button>` : "";
+  $("qa").innerHTML = items + more;
+  $("qa-more")?.addEventListener("click", (ev) => {
+    $("qa").querySelectorAll(".qa-item[hidden]").forEach((a) => (a.hidden = false));
+    ev.target.remove();
+  });
 }
 
 architecture($("arch"), $("arch-detail"));

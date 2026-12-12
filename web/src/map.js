@@ -1,5 +1,6 @@
-// The zoomable map: every sampled paper is a gray dot; the selected topic is drawn in blue on top,
-// search results in orange (with a surface-coloured ring so they stay visible over other dots).
+// The zoomable map: every sampled paper is a dot shaded by publication year (one-hue ordinal ramp, older =
+// closer to the surface, newer = stronger), so the newest research areas stand out. A selected topic dims
+// everything else and is drawn in the primary ink on top; search results are orange with a surface ring.
 // Zoomed out, the broad areas are labelled; zoomed in, the individual topics.
 import { Deck, OrthographicView } from "@deck.gl/core";
 import { ScatterplotLayer, TextLayer } from "@deck.gl/layers";
@@ -23,6 +24,8 @@ export class TopicMap {
       pos[2 * i + 1] = data.coords[2 * sample[i] + 1];
     }
     this.samplePos = pos;
+    // year bucket per drawn dot, matching the --year-1..5 steps in style.css
+    this.yearBin = Uint8Array.from(data.titles.year, (y) => (y <= 2017 ? 0 : y <= 2020 ? 1 : y <= 2022 ? 2 : y <= 2024 ? 3 : 4));
 
     const [x0, y0, x1, y1] = data.topics.bounds;
     const { width, height } = el.getBoundingClientRect();
@@ -110,10 +113,24 @@ export class TopicMap {
     tip.style.top = `${y}px`;
   }
 
+  // RGBA per dot. Rebuilt only when the theme or "is a topic selected" changes, not on every pan/zoom frame.
+  dotColors(dimmed) {
+    const steps = [1, 2, 3, 4, 5].map((i) => cssColor(`--year-${i}`));
+    const key = steps.join("|") + dimmed;
+    if (this.colorKey === key) return this.colors;
+    const alpha = dimmed ? 60 : 170;
+    const c = new Uint8Array(this.yearBin.length * 4);
+    for (let i = 0; i < this.yearBin.length; i++) {
+      const s = steps[this.yearBin[i]];
+      c[4 * i] = s[0]; c[4 * i + 1] = s[1]; c[4 * i + 2] = s[2]; c[4 * i + 3] = alpha;
+    }
+    this.colorKey = key;
+    this.colors = c;
+    return c;
+  }
+
   render() {
     const d = this.d;
-    const dot = cssColor("--dot");
-    const blue = cssColor("--series-1");
     const orange = cssColor("--series-2");
     const surface = cssColor("--surface-1");
     const ink = cssColor("--text-primary");
@@ -121,6 +138,7 @@ export class TopicMap {
 
     // indices (into the sample) of the selected topic's dots
     const sel = this.selectedTopic;
+    const colors = this.dotColors(sel != null);
     const rows = [];
     if (sel != null) for (let i = 0; i < d.sample.length; i++) if (d.topicOf[d.sample[i]] === sel) rows.push(i);
     this.topicSampleRow = rows;
@@ -138,15 +156,17 @@ export class TopicMap {
       layers: [
         new ScatterplotLayer({
           id: "papers",
-          data: { length: d.sample.length, attributes: { getPosition: { value: this.samplePos, size: 2 } } },
-          radiusUnits: "pixels", getRadius: 1.4, radiusMinPixels: 1, getFillColor: dot,
-          pickable: true, updateTriggers: { getFillColor: dot.join() },
+          data: { length: d.sample.length, attributes: {
+            getPosition: { value: this.samplePos, size: 2 },
+            getFillColor: { value: colors, size: 4, normalized: true },
+          } },
+          radiusUnits: "pixels", getRadius: 1.4, radiusMinPixels: 1, pickable: true,
         }),
         new ScatterplotLayer({
           id: "topic",
           data: { length: rows.length, attributes: { getPosition: { value: topicPos, size: 2 } } },
-          radiusUnits: "pixels", getRadius: 2.2, getFillColor: [...blue.slice(0, 3), 200], pickable: true,
-          updateTriggers: { getFillColor: blue.join() },
+          radiusUnits: "pixels", getRadius: 2.2, getFillColor: [...ink.slice(0, 3), 220], pickable: true,
+          updateTriggers: { getFillColor: ink.join() },
         }),
         new ScatterplotLayer({
           id: "hits",
@@ -165,7 +185,7 @@ export class TopicMap {
           getColor: (l) => (l.strong ? ink : zoomedIn ? inkMuted : ink),
           fontFamily: "system-ui, -apple-system, Segoe UI, sans-serif",
           fontWeight: 600,
-          outlineWidth: 4, outlineColor: [...surface.slice(0, 3), 230], fontSettings: { sdf: true },
+          outlineWidth: 6, outlineColor: [...surface.slice(0, 3), 240], fontSettings: { sdf: true },
           characterSet: "auto",
           updateTriggers: { getColor: [ink.join(), sel, zoomedIn] },
         }),
