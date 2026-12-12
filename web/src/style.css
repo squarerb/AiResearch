@@ -98,3 +98,28 @@ table.data td.num, table.data th.num { text-align: right; }
 .qa-sources { font-size: 13px; color: var(--text-secondary); margin: 0; padding-left: 18px; }
 
 .page-footer { color: var(--text-secondary); font-size: 13px; margin-top: 8px; }
+
+/* How it works */
+.arch-scroll { overflow-x: auto; }
+.arch-svg { display: block; width: 100%; min-width: 760px; max-width: 1100px; height: auto; margin: 0 auto; }
+.arch-lane { fill: var(--page); stroke: var(--border); }
+.arch-lane.browser { stroke-dasharray: 4 4; }
+svg text.arch-lane-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; fill: var(--text-secondary); }
+.arch-edge { fill: none; stroke: var(--axis); stroke-width: 1.5; transition: stroke 0.15s; }
+.arch-edge.on { stroke: var(--series-1); stroke-width: 2; }
+.arch-arrowhead { fill: var(--axis); }
+.arch-arrowhead.on { fill: var(--series-1); }
+.arch-node { cursor: pointer; outline: none; }
+.arch-node rect { fill: var(--surface-1); stroke: var(--axis); stroke-width: 1; transition: fill 0.15s, stroke 0.15s; }
+.arch-node:hover rect { stroke: var(--text-secondary); }
+.arch-node:focus-visible rect { stroke: var(--series-1); stroke-width: 2; }
+.arch-node.on rect { fill: color-mix(in srgb, var(--series-1) 14%, var(--surface-1)); stroke: var(--series-1); stroke-width: 2; }
+svg text.arch-title { fill: var(--text-primary); font-size: 13px; font-weight: 600; text-anchor: middle; }
+svg text.arch-sub { font-size: 11px; text-anchor: middle; }
+.arch-detail { max-width: 760px; margin: 14px auto 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px; }
+.arch-detail-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.arch-step { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+.arch-nav { display: flex; gap: 6px; }
+h3.arch-detail-title { font-size: 17px; color: var(--text-primary); text-transform: none; letter-spacing: 0; margin: 6px 0 4px; }
+.arch-text { margin: 0; font-size: 14px; line-height: 1.5; }
+.arch-file { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }

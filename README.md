@@ -28,6 +28,30 @@ fall that hard. Overall the field went from roughly 6,600 AI papers in 2015 to a
 
 ## How I built it
 
+Here's the whole thing at a glance. Everything on the left runs once on my laptop; the website only
+needs the files it spits out.
+
+```mermaid
+flowchart LR
+  subgraph laptop["On my laptop"]
+    A["arXiv dump<br/>3.3M papers"] --> B["Filter + clean<br/>660k AI/ML papers"]
+    B --> C["Embed abstracts<br/>bge-small, 384-d"]
+    C --> D["Topics<br/>k-means → 150 topics, 20 areas<br/>UMAP 2-D map"]
+    C --> E["Search index<br/>LanceDB: vectors + BM25"]
+    E --> F["Hybrid search<br/>RRF + reranker"]
+    F --> G["RAG answers<br/>Qwen3 4B via Ollama"]
+    F --> H["Evals<br/>search hit rate, answer faithfulness"]
+    G --> H
+  end
+  subgraph browser["In your browser (GitHub Pages)"]
+    I["Static data files<br/>map, trends, 1-bit vectors"] --> J["Map + charts<br/>deck.gl, SVG"]
+    I --> K["Search<br/>transformers.js"]
+  end
+  D --> I
+  C --> I
+  G -- "saved example answers" --> I
+```
+
 - Started from the full arXiv metadata dump (3.3M papers) and filtered it down to the ~660k AI/ML ones.
 - Embedded every abstract with [bge-small](https://huggingface.co/BAAI/bge-small-en-v1.5). Took about an
   hour on my Mac's GPU.

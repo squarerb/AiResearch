@@ -1,6 +1,7 @@
 import { TopicMap } from "./map.js";
 import { growthBars, shareLines, sparkline, table, makeTooltip, fmtChange, LINE_SLOTS } from "./charts.js";
 import { escapeHtml, pct } from "./util.js";
+import { architecture } from "./arch.js";
 
 const BASE = import.meta.env.BASE_URL;
 const RECENT = [2025, 2026];
@@ -196,6 +197,8 @@ async function loadQA() {
     return `<div class="qa-item"><p class="qa-q">${escapeHtml(item.question)}</p><p class="qa-a">${answer}</p><ol class="qa-sources">${sources}</ol></div>`;
   }).join("");
 }
+
+architecture($("arch"), $("arch-detail"));
 
 main().catch((err) => {
   $("subtitle").textContent = `Could not load data: ${err.message}`;
